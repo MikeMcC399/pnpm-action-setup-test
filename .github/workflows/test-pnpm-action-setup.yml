@@ -1,0 +1,21 @@
+name: Test pnpm action setup
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  pnpm-install:
+    runs-on: ubuntu-26.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+        # See https://github.com/pnpm/action-setup
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: 12
+
+      - name: Show pnpm version
+        run: pnpm --version
